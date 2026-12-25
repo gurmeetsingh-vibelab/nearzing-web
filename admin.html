@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Shop Moderation Console — NearZing Admin</title>
+  <meta name="theme-color" content="#0E0E10" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23155EEF'/%3E%3Cpath d='M36 12L18 35h13l-3 17 18-23H33l3-17z' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('nz-theme');
+      document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/admin" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" />
+          </svg>
+        </span>
+        <span>NearZing</span>
+        <span class="brand-tag">Admin</span>
+      </a>
+
+      <div class="header-actions">
+        <span id="adminUserChip" class="badge badge-neutral" style="display: none;"></span>
+        <button type="button" id="signOutBtn" class="btn btn-ghost btn-sm" style="display: none;">Sign Out</button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <div class="container">
+      <!-- Setup Warning Banner (shown if firebase-config.js still has placeholder values) -->
+      <div id="configWarningBanner" class="callout callout-warning" style="display: none; margin-top: 0;">
+        <strong>Firebase Web Config Required:</strong> Open <code>web/firebase-config.js</code> and paste your real Firebase Web App credentials from <em>Firebase Console &rarr; Project Settings &rarr; Your apps</em> before signing in. See <code>web/README.md</code> for the 60-second setup checklist.
+      </div>
+
+      <!-- Loading State -->
+      <section id="loadingView" class="empty-state" style="max-width: 460px; margin: 48px auto;">
+        <div class="spinner" style="margin-bottom: 14px;"></div>
+        <h2 style="margin: 0 0 6px; font-size: 18px; color: var(--text-primary);">Initializing Moderation Console</h2>
+        <p style="margin: 0; font-size: 14px;">Checking Firebase authentication &amp; admin permissions&hellip;</p>
+      </section>
+
+      <!-- Login View -->
+      <section id="loginView" class="auth-card" style="display: none;">
+        <span class="eyebrow" style="margin-bottom: 12px;">Authorized Personnel Only</span>
+        <h1 style="margin: 0 0 8px; font-size: 24px; font-weight: 800; letter-spacing: -0.025em;">NearZing Shop Moderation</h1>
+        <p style="margin: 0 0 22px; color: var(--text-secondary); font-size: 14px;">
+          Sign in with an administrator account listed in Firestore <code>admins/{uid}</code> to review and moderate NearZing Partner storefronts.
+        </p>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Admin Email</label>
+            <input type="email" id="loginEmail" class="input" placeholder="admin@nearzing.in" required autocomplete="username" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" class="input" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required autocomplete="current-password" />
+          </div>
+
+          <div id="loginError" class="callout callout-danger" style="display: none; padding: 10px 14px; font-size: 13.5px;"></div>
+
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+            Sign In to Moderation Console
+          </button>
+        </form>
+      </section>
+
+      <!-- Access Denied View (signed in, but NOT in admins/{uid}) -->
+      <section id="deniedView" class="auth-card" style="display: none; max-width: 520px;">
+        <span class="badge badge-danger" style="margin-bottom: 12px;">Access Denied</span>
+        <h1 style="margin: 0 0 8px; font-size: 22px; font-weight: 700;">Administrator Access Required</h1>
+        <p style="margin: 0 0 16px; color: var(--text-secondary); font-size: 14.5px;">
+          The signed-in account (<strong id="deniedEmail"></strong>) is not authorized as a NearZing moderator. Only accounts with an active <code>admins/{uid}</code> document in Cloud Firestore can access this console.
+        </p>
+        <div class="callout" style="font-size: 13px;">
+          <div style="margin-bottom: 6px;"><strong>Your Firebase UID:</strong></div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <code id="deniedUid" style="word-break: break-all;"></code>
+            <button type="button" id="copyUidBtn" class="btn btn-secondary btn-sm">Copy UID</button>
+          </div>
+          <p style="margin: 8px 0 0; font-size: 12.5px; color: var(--text-secondary);">
+            To grant admin access, create document <code>admins/&lt;UID&gt;</code> in Firebase Console &rarr; Firestore Database with <code>{ role: "admin", active: true }</code>, then refresh.
+          </p>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 18px;">
+          <button type="button" id="retryAdminBtn" class="btn btn-primary">Re-check Access</button>
+          <button type="button" id="deniedSignOutBtn" class="btn btn-secondary">Sign Out</button>
+        </div>
+      </section>
+
+      <!-- Main Moderation Dashboard -->
+      <section id="dashboardView" style="display: none;">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 20px;">
+          <div>
+            <h1 style="margin: 0 0 4px; font-size: 26px; font-weight: 800; letter-spacing: -0.025em;">Shop Verification Queue</h1>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 14px;">
+              Review storefronts, verify GPS pins &amp; readiness checklists, and approve, reject, or suspend listings in real time.
+            </p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span id="lastSyncedLabel" style="font-size: 12.5px; color: var(--text-muted);"></span>
+            <button type="button" id="refreshBtn" class="btn btn-secondary btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="kpi-grid" id="kpiGrid">
+          <button type="button" class="kpi-card" data-filter="ALL">
+            <span class="kpi-label">Total Shops</span>
+            <span class="kpi-value" id="kpiTotal">0</span>
+          </button>
+          <button type="button" class="kpi-card" data-filter="PENDING">
+            <span class="kpi-label">Pending Review</span>
+            <span class="kpi-value" id="kpiPending" style="color: var(--warning);">0</span>
+          </button>
+          <button type="button" class="kpi-card" data-filter="REQUESTED">
+            <span class="kpi-label">Verification Requested</span>
+            <span class="kpi-value" id="kpiRequested" style="color: var(--brand);">0</span>
+          </button>
+          <button type="button" class="kpi-card" data-filter="VERIFIED">
+            <span class="kpi-label">Verified Live</span>
+            <span class="kpi-value" id="kpiVerified" style="color: var(--success);">0</span>
+          </button>
+          <button type="button" class="kpi-card" data-filter="REJECTED">
+            <span class="kpi-label">Rejected</span>
+            <span class="kpi-value" id="kpiRejected" style="color: var(--danger);">0</span>
+          </button>
+          <button type="button" class="kpi-card" data-filter="SUSPENDED">
+            <span class="kpi-label">Suspended</span>
+            <span class="kpi-value" id="kpiSuspended" style="color: var(--text-secondary);">0</span>
+          </button>
+        </div>
+
+        <!-- Filter Tabs & Search Toolbar -->
+        <div class="toolbar">
+          <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter shops by verification status">
+            <button type="button" class="tab-btn active" data-filter="PENDING" role="tab">
+              Pending <span class="tab-count" id="tabCountPending">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-filter="REQUESTED" role="tab">
+              Requested <span class="tab-count" id="tabCountRequested">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-filter="VERIFIED" role="tab">
+              Verified <span class="tab-count" id="tabCountVerified">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-filter="REJECTED" role="tab">
+              Rejected <span class="tab-count" id="tabCountRejected">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-filter="SUSPENDED" role="tab">
+              Suspended <span class="tab-count" id="tabCountSuspended">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-filter="ALL" role="tab">
+              All <span class="tab-count" id="tabCountAll">0</span>
+            </button>
+          </div>
+
+          <div class="search-controls">
+            <div class="search-input-wrap">
+              <svg class="search-input-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                class="input"
+                placeholder="Search shop name, city, phone, GSTIN, ID..."
+                aria-label="Search shops"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Shop Cards Container -->
+        <div id="shopsLoading" class="empty-state" style="display: none;">
+          <div class="spinner" style="margin-bottom: 10px;"></div>
+          <p style="margin: 0;">Loading storefronts from Cloud Firestore&hellip;</p>
+        </div>
+
+        <div id="shopsError" class="callout callout-danger" style="display: none;"></div>
+
+        <div id="shopGrid" class="shop-grid"></div>
+
+        <div id="shopsEmpty" class="empty-state" style="display: none;">
+          <h3 style="margin: 0 0 6px; color: var(--text-primary);">No shops match this view</h3>
+          <p style="margin: 0; font-size: 14px;">Try switching filter tabs or clearing your search query.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Shop Inspect Drawer -->
+  <div id="inspectDrawerBackdrop" class="modal-backdrop drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerShopTitle">
+    <div class="modal-panel drawer-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="drawerShopTitle">Inspect Storefront</h2>
+          <div id="drawerShopMeta" style="font-size: 12.5px; color: var(--text-secondary); margin-top: 2px;"></div>
+        </div>
+        <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Close inspect drawer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="drawerBody"></div>
+      <div class="modal-footer" id="drawerFooter"></div>
+    </div>
+  </div>
+
+  <!-- Reject / Suspend Reason Modal -->
+  <div id="reasonModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reasonModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="reasonModalTitle">Reject Storefront</h2>
+        <button type="button" class="icon-btn" id="closeReasonModalBtn" aria-label="Close modal">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="reasonModalSubtitle" style="margin: 0 0 14px; color: var(--text-secondary); font-size: 14px;"></p>
+
+        <div class="form-label">Quick-Pick Reasons</div>
+        <div class="chip-group" id="reasonChips"></div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="reasonTextarea">Moderation Note (shown to the merchant)</label>
+          <textarea
+            id="reasonTextarea"
+            class="textarea"
+            placeholder="Explain clearly what needs to be fixed or why this action was taken..."
+            maxlength="500"
+          ></textarea>
+          <div class="form-hint">Saved to <code>verificationNote</code> on the shop document.</div>
+        </div>
+        <div id="reasonError" style="display: none; color: var(--danger); font-size: 13px; margin-top: 8px; font-weight: 500;"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="cancelReasonBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmReasonBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>
