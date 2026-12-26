@@ -1,45 +1,41 @@
 # NearZing Web Portal, Legal Pages & Admin Moderation Console
 
-Standalone, zero-build-step static site for **NearZing** (`nearzing.in`), designed to deploy directly to **Vercel** in under 60 seconds.
+Standalone, zero-build-step static site for the unified **NearZing** app (Shopper Mode & Partner Mode), deployed live on Vercel at **`https://nearzingweb.vercel.app`**.
 
-## Pages & Clean Routes
+## Live Pages & Clean Routes
 
-| Route | File | Purpose |
-|---|---|---|
-| `/` | `index.html` | Publicity & launch website for **NearZing** & **NearZing Partner** |
-| `/privacy` | `privacy.html` | Privacy Policy (India DPDP Act, 2023 + Google Play User Data Policy) |
-| `/terms` | `terms.html` | Terms of Service (Customer + Business Partner + Verification/Moderation rules) |
-| `/delete-account` | `delete-account.html` | Google Play mandatory Account & Data Deletion guide + web request helper |
-| `/admin` | `admin.html` + `admin.js` | Secure Shop Verification & Moderation Console (`noindex, nofollow`) |
+| Route | Live URL | File | Purpose |
+|---|---|---|---|
+| `/` | `https://nearzingweb.vercel.app/` | `index.html` | Publicity & launch website for the unified **NearZing** app (Shopper & Partner Modes) |
+| `/privacy` | `https://nearzingweb.vercel.app/privacy` | `privacy.html` | Privacy Policy (DPDP Act 2023 + Google Play User Data Policy + Phone OTP / Play Integrity) |
+| `/terms` | `https://nearzingweb.vercel.app/terms` | `terms.html` | Terms of Service (Shopper Mode + Partner Mode + Verification/Moderation rules) |
+| `/delete-account` | `https://nearzingweb.vercel.app/delete-account` | `delete-account.html` | Google Play mandatory Account & Data Deletion guide + web request helper |
+| `/admin` | `https://nearzingweb.vercel.app/admin` | `admin.html` + `admin.js` | Secure Shop Verification & Moderation Console (`noindex, nofollow`) |
 
 ---
 
-## Step A — Deploy `web/` to Vercel with Custom Domain `nearzing.in`
+## Step A — Deploy / Update `web/` on Vercel
 
-Because `web/` is pure static HTML, CSS, and ES Module JS (no bundler or `npm install` required), you can push it to its own Git repo or deploy it directly:
+Because `web/` is pure static HTML, CSS, and ES Module JS (no bundler or `npm install` required), pushing updates to your connected Git repository automatically updates **`https://nearzingweb.vercel.app`** in ~10 seconds.
 
-### Option 1: Push `web/` to its own Git repository (Recommended)
+### Option 1: Push `web/` to its Git repository (Recommended)
 
 ```bash
 cd web
-git init
 git add .
-git commit -m "Initial NearZing web portal, legal docs, and admin console"
-git branch -M main
-git remote add origin https://github.com/<your-org>/nearzing-web.git
-git push -u origin main
+git commit -m "Update NearZing web portal for unified app and live Vercel URLs"
+git push origin main
 ```
 
-1. Open [vercel.com/new](https://vercel.com/new) and import `nearzing-web`.
-2. Leave **Framework Preset** as `Other` and **Build Command** empty (Output Directory `.`).
-3. Click **Deploy** — Vercel automatically applies `vercel.json` clean URL rewrites (`/privacy`, `/terms`, `/delete-account`, `/admin`) and security headers.
-4. Go to **Project Settings → Domains**, add `nearzing.in` and `www.nearzing.in`, and add the DNS records Vercel provides (`A` record `76.76.21.21` / `CNAME` `cname.vercel-dns.com`) at your registrar.
-5. Verify all 5 live URLs:
-   - `https://nearzing.in`
-   - `https://nearzing.in/privacy`
-   - `https://nearzing.in/terms`
-   - `https://nearzing.in/delete-account`
-   - `https://nearzing.in/admin`
+1. In [vercel.com](https://vercel.com), leave **Framework Preset** as `Other` and **Build Command** empty (Output Directory `.`).
+2. `vercel.json` automatically enables clean URL rewrites (`/privacy`, `/terms`, `/delete-account`, `/admin`) and security headers.
+3. Verify all 5 live URLs:
+   - `https://nearzingweb.vercel.app`
+   - `https://nearzingweb.vercel.app/privacy`
+   - `https://nearzingweb.vercel.app/terms`
+   - `https://nearzingweb.vercel.app/delete-account`
+   - `https://nearzingweb.vercel.app/admin`
+4. *(Optional later)* When you attach a custom domain (e.g. `nearzing.in`), add it in **Project Settings → Domains** and update `AppConfig.kt` + canonical URLs to match.
 
 ### Option 2: Instant Deploy via Vercel CLI
 
@@ -70,7 +66,7 @@ export const firebaseConfig = {
 };
 ```
 
-5. In **Firebase Console → Authentication → Settings → Authorized domains**, add `nearzing.in` (and your Vercel preview domain if testing there).
+5. In **Firebase Console → Authentication → Settings → Authorized domains**, add **`nearzingweb.vercel.app`** (and any custom domain you attach later).
 6. Commit & push `firebase-config.js` — Vercel redeploys in ~10 seconds.
 
 > **Security Note:** Firebase Web `apiKey` is a public project identifier, not a secret. All admin read/write permissions are strictly enforced server-side by Firebase Authentication + `firestore.rules`.
@@ -94,7 +90,7 @@ The `/admin` console checks `admins/{yourUid}` in Cloud Firestore (matching `isA
      - `role` (string): `"admin"`
      - `active` (boolean): `true`
    - Click **Save**.
-4. Return to `https://nearzing.in/admin` and click **Re-check Access** (or sign in) — your live Shop Verification Queue loads immediately!
+4. Return to `https://nearzingweb.vercel.app/admin` and click **Re-check Access** (or sign in) — your live Shop Verification Queue loads immediately!
 
 ---
 

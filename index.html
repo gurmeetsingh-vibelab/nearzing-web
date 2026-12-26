@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NearZing — Discover Live Local Offers, Flash Sales & Walk-in Deals Near You</title>
-  <meta name="description" content="NearZing connects nearby shoppers in India with live offers, flash sales, and discounted in-store events from verified local shops, malls, cafes, and services — zero delivery fees, 100% walk-in savings." />
-  <meta name="keywords" content="NearZing, NearZing Partner, local deals India, nearby offers, flash sales near me, hyperlocal discovery, walk-in offers, local shops India" />
+  <title>NearZing — One App for Live Local Offers, Flash Sales &amp; Local Shops</title>
+  <meta name="description" content="NearZing is one unified hyperlocal discovery app for India: browse live offers, flash sales, and walk-in events in Shopper Mode, or switch to Partner Mode anytime to list your local shop with zero commission." />
+  <meta name="keywords" content="NearZing, local deals India, nearby offers, flash sales near me, hyperlocal discovery, walk-in offers, local shops India, Partner Mode" />
   <meta name="theme-color" content="#155EEF" />
-  <link rel="canonical" href="https://nearzing.in/" />
+  <link rel="canonical" href="https://nearzingweb.vercel.app/" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="NearZing" />
-  <meta property="og:title" content="NearZing — Live Walk-in Offers & Flash Sales Around You" />
-  <meta property="og:description" content="Explore real-time offers, flash sales, and events at verified local shops and malls near you. Built for shoppers and zero-commission local merchants across India." />
-  <meta property="og:url" content="https://nearzing.in/" />
+  <meta property="og:title" content="NearZing — Live Walk-in Offers &amp; Local Storefronts in One App" />
+  <meta property="og:description" content="Discover real-time offers, flash sales, and events at verified local shops near you — or switch to Partner Mode inside the same app to grow your walk-in footfall with zero commission." />
+  <meta property="og:url" content="https://nearzingweb.vercel.app/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="NearZing — Live Walk-in Offers & Flash Sales Around You" />
-  <meta name="twitter:description" content="Discover nearby local shop offers and walk in to save. List your storefront on NearZing Partner in 60 seconds with zero commission." />
+  <meta name="twitter:title" content="NearZing — Live Walk-in Offers &amp; Local Storefronts in One App" />
+  <meta name="twitter:description" content="One unified Android app with Shopper Mode &amp; Partner Mode. Discover nearby local deals or publish live store offers in 60 seconds with zero commission." />
 
-  <!-- Inline Brand SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23155EEF'/%3E%3Cpath d='M36 12L18 35h13l-3 17 18-23H33l3-17z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <!-- Adaptive Brand SVG Favicon (Flagship Blue light / Carbon + Sky dark) -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,16 +41,17 @@
     <div class="container header-inner">
       <a href="/" class="brand-link" aria-label="NearZing Home">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" />
+          <svg width="24" height="24" viewBox="22 22 64 64" aria-hidden="true">
+            <path class="nz-top" fill-rule="evenodd" d="M27,39A12,12 0 0,1 39,27H69A12,12 0 0,1 81,39V58.2H60.5Q56.8,58.2 58.9,55.2L64.3,47.5Q66.4,44.5 62.7,44.5H27ZM42,42C42,42 37.6,37.8 37.6,34.2A4.4,4.4 0 1,1 46.4,34.2C46.4,37.8 42,42 42,42ZM42,32.45A1.75,1.75 0 1,0 42,35.95A1.75,1.75 0 1,0 42,32.45Z" />
+            <path class="nz-bot" fill-rule="evenodd" d="M81,69A12,12 0 0,1 69,81H39A12,12 0 0,1 27,69V49.8H47.5Q51.2,49.8 49.1,52.8L43.7,60.5Q41.6,63.5 45.3,63.5H81ZM62.2,66.65A1.85,1.85 0 1,0 62.2,70.35A1.85,1.85 0 1,0 62.2,66.65ZM69.8,74.15A1.85,1.85 0 1,0 69.8,77.85A1.85,1.85 0 1,0 69.8,74.15ZM62.34,77.39L71.14,68.59A1.05,1.05 0 0,0 69.66,67.11L60.86,75.91A1.05,1.05 0 0,0 62.34,77.39Z" />
           </svg>
         </span>
         <span>NearZing</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#shoppers" class="nav-link">For Shoppers</a>
-        <a href="#partners" class="nav-link">For Partners</a>
+        <a href="#shoppers" class="nav-link">Shopper Mode</a>
+        <a href="#partners" class="nav-link">Partner Mode</a>
         <a href="#how-it-works" class="nav-link">How It Works</a>
         <a href="#faq" class="nav-link">FAQ</a>
         <a href="/privacy" class="nav-link">Privacy</a>
@@ -63,7 +64,7 @@
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
         </button>
-        <a href="#download" class="btn btn-primary header-desktop-cta">Get the Apps</a>
+        <a href="#download" class="btn btn-primary header-desktop-cta">Get NearZing</a>
         <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M4 6h16M4 12h16M4 18h16"></path>
@@ -73,13 +74,13 @@
     </div>
 
     <div class="mobile-nav" id="mobileNav">
-      <a href="#shoppers" class="nav-link">For Shoppers</a>
-      <a href="#partners" class="nav-link">For Partners</a>
+      <a href="#shoppers" class="nav-link">Shopper Mode</a>
+      <a href="#partners" class="nav-link">Partner Mode</a>
       <a href="#how-it-works" class="nav-link">How It Works</a>
       <a href="#faq" class="nav-link">FAQ</a>
       <a href="/privacy" class="nav-link">Privacy Policy</a>
       <a href="/terms" class="nav-link">Terms of Service</a>
-      <a href="#download" class="btn btn-primary" style="margin-top: 8px;">Get the Apps</a>
+      <a href="#download" class="btn btn-primary" style="margin-top: 8px;">Get NearZing</a>
     </div>
   </header>
 
@@ -92,13 +93,13 @@
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
             </svg>
-            Hyperlocal Walk-in Discovery · Built for India
+            One Unified App · Shopper Mode &amp; Partner Mode
           </span>
           <h1 class="hero-title">
             Live offers from <span class="accent">nearby shops</span>, before you step out.
           </h1>
           <p class="hero-lead">
-            <strong>NearZing</strong> brings real-time flash sales, storewide discounts, and local events from verified neighborhood shops, malls, cafes, and services straight to your phone. Discover online, walk into the store, and save — with zero online markups or delivery fees.
+            <strong>NearZing</strong> brings real-time flash sales, storewide discounts, and local events from verified neighborhood shops, malls, cafes, and services into one sleek app. Browse deals in <strong>Shopper Mode</strong> or switch seamlessly to <strong>Partner Mode</strong> inside Profile to list your own storefront — with fast <strong>Phone (+91) OTP</strong> or Email login and zero sales commission.
           </p>
 
           <div class="hero-cta">
@@ -109,7 +110,7 @@
               Download NearZing
             </a>
             <a href="#partners" class="btn btn-secondary btn-lg">
-              List Your Shop — Zero Commission
+              Explore Partner Mode — 0% Commission
             </a>
           </div>
 
@@ -120,11 +121,11 @@
             </span>
             <span class="hero-trust-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
-              100% Verified Local Storefronts
+              Instant +91 Phone OTP or Email Sign-In
             </span>
             <span class="hero-trust-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
-              No Background Location Tracking
+              Switch Shopper &harr; Partner Anytime
             </span>
           </div>
         </div>
@@ -168,27 +169,27 @@
 
           <div class="showcase-footer">
             <div class="mini-stat">
+              <strong>1 App</strong>
+              <span>Shopper + Partner</span>
+            </div>
+            <div class="mini-stat">
               <strong>0%</strong>
-              <span>Partner Commission</span>
+              <span>Sales Commission</span>
             </div>
             <div class="mini-stat">
               <strong>60 sec</strong>
               <span>Post Live Offer</span>
-            </div>
-            <div class="mini-stat">
-              <strong>100%</strong>
-              <span>Direct Walk-in</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Value Props: For Shoppers -->
+    <!-- Value Props: Shopper Mode -->
     <section id="shoppers" class="section section-subtle">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">NearZing App · For Shoppers</span>
+          <span class="eyebrow">Shopper Mode · Discover Nearby</span>
           <h2 class="section-title">Everything happening in your neighborhood, live in one feed.</h2>
           <p class="section-subtitle">
             Skip inflated delivery-app prices and outdated flyers. See what nearby shops, malls, restaurants, and local services are offering right now — and walk straight in.
@@ -224,21 +225,21 @@
             <div class="card-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
-            <h3>Guest-First Privacy</h3>
-            <p>Start exploring deals instantly without creating an account. Sign in only when you want to bookmark favorite shops and save localities.</p>
+            <h3>Guest-First &amp; Fast OTP</h3>
+            <p>Explore deals immediately without signing up. When ready to bookmark shops or save localities, sign in in seconds with Phone (+91) OTP or Email.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Value Props: For Local Business Partners -->
+    <!-- Value Props: Partner Mode -->
     <section id="partners" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">NearZing Partner App · For Local Businesses</span>
-          <h2 class="section-title">Turn nearby footfall into loyal walk-in customers.</h2>
+          <span class="eyebrow">Partner Mode · Built Into the Same App</span>
+          <h2 class="section-title">Switch to Partner Mode anytime and turn nearby footfall into customers.</h2>
           <p class="section-subtitle">
-            Built for neighborhood stores, boutiques, supermarkets, cafes, salons, mall outlets, and local service providers across India. Keep 100% of your sale.
+            No second app to download. Open Profile inside NearZing, switch into <strong>Partner Mode</strong>, verify your physical storefront, and reach local shoppers while keeping 100% of every sale.
           </p>
         </div>
 
@@ -247,8 +248,8 @@
             <div class="card-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </div>
-            <h3>60-Second Offers &amp; Events</h3>
-            <p>Publish percentage discounts, flat ₹ savings, flash sales, or special weekend events straight from your phone in under a minute — and toggle them anytime.</p>
+            <h3>60-Second Offers, Products &amp; Events</h3>
+            <p>Publish percentage discounts, flat ₹ savings, flash sales, catalog products, or weekend in-store events straight from your phone — and toggle them live anytime.</p>
           </article>
 
           <article class="card card-interactive">
@@ -264,7 +265,7 @@
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
             </div>
             <h3>Verified Storefront Trust</h3>
-            <p>Every partner storefront is reviewed for accurate map pins, authentic storefront photos, opening hours, and contact info — giving shoppers confidence to visit.</p>
+            <p>Every Partner Mode storefront is reviewed for accurate map pins, authentic storefront photos, opening hours, and contact info — giving shoppers confidence to visit.</p>
           </article>
         </div>
       </div>
@@ -276,19 +277,19 @@
         <div class="section-header centered">
           <span class="eyebrow">Simple Offline-to-Online Flow</span>
           <h2 class="section-title">How NearZing works</h2>
-          <p class="section-subtitle">Built for speed, transparency, and real local commerce — whether you are hunting for a deal or running a shop.</p>
+          <p class="section-subtitle">One unified app built for speed, transparency, and real neighborhood commerce — whether you are hunting for a deal or running a shop.</p>
         </div>
 
         <div class="grid-3">
           <div class="card">
             <span class="step-num">1</span>
-            <h3>Shops publish live deals</h3>
-            <p>Verified merchants on <strong>NearZing Partner</strong> list their store location, opening hours, products, flash sales, and walk-in events with exact expiry times.</p>
+            <h3>Merchants publish in Partner Mode</h3>
+            <p>Local businesses switch to <strong>Partner Mode</strong> inside NearZing, pin their store on the map, complete verification, and publish live offers, products, flash sales, and events.</p>
           </div>
           <div class="card">
             <span class="step-num">2</span>
-            <h3>Nearby shoppers discover</h3>
-            <p>Shoppers open <strong>NearZing</strong> to browse live offers within their chosen radius (or any saved area) by category, discount, map pin, or active countdown.</p>
+            <h3>Nearby shoppers discover live</h3>
+            <p>Shoppers open <strong>NearZing</strong> (even as a guest) to explore live deals within their chosen radius or saved locality by category, discount, map pin, or active countdown.</p>
           </div>
           <div class="card">
             <span class="step-num">3</span>
@@ -299,41 +300,52 @@
       </div>
     </section>
 
-    <!-- Download Section -->
+    <!-- Download Section (Unified Single App) -->
     <section id="download" class="section">
-      <div class="container">
-        <div class="grid-2">
-          <div class="card">
-            <span class="badge badge-brand" style="margin-bottom: 12px;">Customer App</span>
-            <h3 style="font-size: 24px; margin-bottom: 10px;">NearZing for Shoppers</h3>
-            <p>Find live offers, flash sales, and events at verified local stores, cafes, and malls near you. Free to use, guest-friendly, and built for Android.</p>
-            <div class="store-badge-row">
-              <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" class="store-badge" aria-label="Get NearZing on Google Play">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="color: var(--brand);" aria-hidden="true">
-                  <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
-                </svg>
-                <span>
-                  <small>LAUNCHING ON</small>
-                  <strong>Google Play · NearZing</strong>
-                </span>
-              </a>
+      <div class="container container-narrow">
+        <div class="card" style="padding: 36px;">
+          <div class="grid-2" style="align-items: center; gap: 32px;">
+            <div>
+              <span class="badge badge-brand" style="margin-bottom: 12px;">Unified Android App</span>
+              <h2 style="margin: 0 0 10px; font-size: 28px; font-weight: 800; letter-spacing: -0.025em;">One NearZing App. Both Modes Inside.</h2>
+              <p style="margin: 0 0 18px; color: var(--text-secondary); font-size: 15px;">
+                Download <strong>NearZing</strong> once to discover nearby deals in <strong>Shopper Mode</strong> — and whenever you want to list your local shop, simply toggle into <strong>Partner Mode</strong> right inside your Profile.
+              </p>
+              <div class="store-badge-row" style="margin-top: 0;">
+                <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" class="store-badge" aria-label="Get NearZing on Google Play">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="color: var(--brand);" aria-hidden="true">
+                    <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
+                  </svg>
+                  <span>
+                    <small>LAUNCHING ON GOOGLE PLAY</small>
+                    <strong>NearZing — Deals &amp; Local Shops</strong>
+                  </span>
+                </a>
+              </div>
             </div>
-          </div>
 
-          <div class="card">
-            <span class="badge badge-success" style="margin-bottom: 12px;">Business App</span>
-            <h3 style="font-size: 24px; margin-bottom: 10px;">NearZing Partner</h3>
-            <p>Register your shop, set your exact map pin, upload storefront photos, submit for verification, and broadcast live offers to nearby shoppers in 60 seconds.</p>
-            <div class="store-badge-row">
-              <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" class="store-badge" aria-label="Get NearZing Partner on Google Play">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="color: var(--success);" aria-hidden="true">
-                  <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
-                </svg>
-                <span>
-                  <small>LAUNCHING ON</small>
-                  <strong>Google Play · NearZing Partner</strong>
-                </span>
-              </a>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="deal-preview-card" style="margin: 0;">
+                <div>
+                  <span class="badge badge-brand">Shopper Mode</span>
+                  <h4>Browse Offers, Flash Sales &amp; Map</h4>
+                  <div class="deal-preview-meta">Guest browsing &middot; Saved areas &middot; Bookmarks &middot; Live directions</div>
+                </div>
+              </div>
+              <div class="deal-preview-card" style="margin: 0;">
+                <div>
+                  <span class="badge badge-success">Partner Mode</span>
+                  <h4>Manage Storefront, Offers &amp; Events</h4>
+                  <div class="deal-preview-meta">Switch anytime in Profile &middot; Verified badge &middot; 0% commission</div>
+                </div>
+              </div>
+              <div class="deal-preview-card" style="margin: 0;">
+                <div>
+                  <span class="badge badge-neutral">Flexible Sign-In</span>
+                  <h4>Phone (+91) SMS OTP or Email</h4>
+                  <div class="deal-preview-meta">Fast one-tap Indian mobile OTP or classic Email &amp; Password</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -350,6 +362,13 @@
 
         <div class="faq-list">
           <details class="faq-item" open>
+            <summary>Are shoppers and local shop owners in the same NearZing app?</summary>
+            <div class="faq-body">
+              Yes! NearZing is one unified Android app. Everyone starts in <strong>Shopper Mode</strong> to discover nearby live offers, flash sales, and events. If you own or manage a local shop, you can switch directly to <strong>Partner Mode</strong> from your Profile anytime to create your storefront and publish deals — with the exact same account.
+            </div>
+          </details>
+
+          <details class="faq-item">
             <summary>Does NearZing offer online checkout or home delivery?</summary>
             <div class="faq-body">
               No. NearZing is a pure offline-to-online (O2O) walk-in discovery platform. You discover live offers, flash sales, and events on NearZing, then visit the physical store to inspect items and buy directly from the merchant. This eliminates delivery markups and commission fees.
@@ -357,16 +376,16 @@
           </details>
 
           <details class="faq-item">
-            <summary>Do I need to create an account to browse nearby offers?</summary>
+            <summary>How can I sign in — do I need an account to browse?</summary>
             <div class="faq-body">
-              No — NearZing is guest-first. You can browse verified local shops, live offers, flash sales, and map locations immediately without signing up. Creating an account is only needed if you want to sync bookmarks and saved localities across sessions.
+              NearZing is guest-first: you can browse verified local shops, live offers, flash sales, and map locations immediately without signing up. When you want to bookmark favorites, save localities, or activate Partner Mode, you can sign in with either your <strong>Indian mobile number (+91 SMS OTP)</strong> or <strong>Email &amp; Password</strong>.
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>How does shop verification work on NearZing Partner?</summary>
+            <summary>How does storefront verification work in Partner Mode?</summary>
             <div class="faq-body">
-              When a business registers on NearZing Partner, they complete a 5-point readiness checklist (shop name &amp; category, storefront banner photo, exact map pin, contact phone number, and opening hours) and optionally add a GSTIN or Shop Act registration ID. Our moderation team verifies the listing before it goes live to shoppers so every deal on the map corresponds to a real local business.
+              When you register a shop in Partner Mode, you complete a 5-point readiness checklist (shop name &amp; category, storefront banner photo, exact map pin, contact phone number, and opening hours) and optionally add a GSTIN or Shop Act registration ID. Our moderation team verifies the listing before it goes live to shoppers so every deal on the map corresponds to a real local business.
             </div>
           </details>
 
@@ -380,7 +399,7 @@
           <details class="faq-item">
             <summary>How can I delete my NearZing account and personal data?</summary>
             <div class="faq-body">
-              You can permanently delete your account right inside either the NearZing or NearZing Partner app (Profile → Delete Account), or submit a deletion request via our <a href="/delete-account">Account &amp; Data Deletion page</a> or by emailing <a href="mailto:support@nearzing.in">support@nearzing.in</a>.
+              You can permanently delete your account directly inside the NearZing app (Profile &rarr; Delete Account), or submit a deletion request via our <a href="/delete-account">Account &amp; Data Deletion page</a> or by emailing <a href="mailto:support@nearzing.in">support@nearzing.in</a>.
             </div>
           </details>
         </div>
@@ -395,22 +414,23 @@
         <div>
           <a href="/" class="brand-link" style="margin-bottom: 12px;">
             <span class="brand-mark" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" />
+              <svg width="24" height="24" viewBox="22 22 64 64" aria-hidden="true">
+                <path class="nz-top" fill-rule="evenodd" d="M27,39A12,12 0 0,1 39,27H69A12,12 0 0,1 81,39V58.2H60.5Q56.8,58.2 58.9,55.2L64.3,47.5Q66.4,44.5 62.7,44.5H27ZM42,42C42,42 37.6,37.8 37.6,34.2A4.4,4.4 0 1,1 46.4,34.2C46.4,37.8 42,42 42,42ZM42,32.45A1.75,1.75 0 1,0 42,35.95A1.75,1.75 0 1,0 42,32.45Z" />
+                <path class="nz-bot" fill-rule="evenodd" d="M81,69A12,12 0 0,1 69,81H39A12,12 0 0,1 27,69V49.8H47.5Q51.2,49.8 49.1,52.8L43.7,60.5Q41.6,63.5 45.3,63.5H81ZM62.2,66.65A1.85,1.85 0 1,0 62.2,70.35A1.85,1.85 0 1,0 62.2,66.65ZM69.8,74.15A1.85,1.85 0 1,0 69.8,77.85A1.85,1.85 0 1,0 69.8,74.15ZM62.34,77.39L71.14,68.59A1.05,1.05 0 0,0 69.66,67.11L60.86,75.91A1.05,1.05 0 0,0 62.34,77.39Z" />
               </svg>
             </span>
             <span>NearZing</span>
           </a>
           <p style="margin: 8px 0 0; color: var(--text-secondary); font-size: 14px; max-width: 320px;">
-            Hyperlocal walk-in discovery connecting Indian shoppers with live offers, flash sales, and events from verified neighborhood businesses.
+            One unified hyperlocal walk-in discovery app connecting Indian shoppers with live offers, flash sales, and events from verified neighborhood businesses.
           </p>
         </div>
 
         <div class="footer-col">
           <h4>Platform</h4>
           <ul>
-            <li><a href="#shoppers">NearZing for Shoppers</a></li>
-            <li><a href="#partners">NearZing Partner</a></li>
+            <li><a href="#shoppers">Shopper Mode</a></li>
+            <li><a href="#partners">Partner Mode</a></li>
             <li><a href="#how-it-works">How It Works</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>

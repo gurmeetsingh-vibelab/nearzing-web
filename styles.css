@@ -23,6 +23,12 @@
   --brand-border: rgba(21, 94, 239, 0.28);
   --brand-text: #ffffff;
 
+  --brand-mark-bg: linear-gradient(135deg, #2270ff 0%, #155eef 52%, #0c3fa8 100%);
+  --brand-mark-border: transparent;
+  --brand-mark-shadow: 0 4px 12px rgba(21, 94, 239, 0.32);
+  --brand-mark-top: #ffffff;
+  --brand-mark-bot: rgba(255, 255, 255, 0.82);
+
   --success: #16a34a;
   --success-soft: rgba(22, 163, 74, 0.12);
   --warning: #d97706;
@@ -70,6 +76,12 @@
   --brand-border: rgba(96, 165, 250, 0.34);
   --brand-text: #09090b;
 
+  --brand-mark-bg: linear-gradient(135deg, #18181b 0%, #09090b 100%);
+  --brand-mark-border: rgba(255, 255, 255, 0.14);
+  --brand-mark-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+  --brand-mark-top: #ffffff;
+  --brand-mark-bot: #60a5fa;
+
   --success: #4ade80;
   --success-soft: rgba(74, 222, 128, 0.14);
   --warning: #fbbf24;
@@ -106,6 +118,12 @@
     --brand-soft: rgba(96, 165, 250, 0.14);
     --brand-border: rgba(96, 165, 250, 0.34);
     --brand-text: #09090b;
+
+    --brand-mark-bg: linear-gradient(135deg, #18181b 0%, #09090b 100%);
+    --brand-mark-border: rgba(255, 255, 255, 0.14);
+    --brand-mark-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+    --brand-mark-top: #ffffff;
+    --brand-mark-bot: #60a5fa;
 
     --success: #4ade80;
     --success-soft: rgba(74, 222, 128, 0.14);
@@ -324,13 +342,23 @@ code {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #155eef 0%, #3b82f6 100%);
+  background: var(--brand-mark-bg);
+  border: 1px solid var(--brand-mark-border);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(21, 94, 239, 0.32);
+  color: var(--brand-mark-top);
+  box-shadow: var(--brand-mark-shadow);
   flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brand-mark .nz-top {
+  fill: var(--brand-mark-top);
+}
+
+.brand-mark .nz-bot {
+  fill: var(--brand-mark-bot);
 }
 
 .brand-tag {
